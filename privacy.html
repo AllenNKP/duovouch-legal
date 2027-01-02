@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="apple-itunes-app" content="app-id=6853915226" />
+  <link rel="canonical" href="https://allennkp.github.io/duovouch-legal/privacy.html" />
+  <title>DuoVouch (双安扣) Privacy Policy — Zero Data Collection</title>
+  <style>
+    :root { --bg: #0b1220; --card: #121c2e; --border: #24344f; --text: #f3f6fc; --muted: #a6b4cc; --accent: #38bdf8; --ok: #34d399; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang HK", "PingFang SC", sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; padding: 2rem 1.25rem 4rem; }
+    main { max-width: 860px; margin: 0 auto; }
+    .badge { display: inline-block; background: rgba(52, 211, 153, 0.15); color: var(--ok); border: 1px solid rgba(52, 211, 153, 0.4); border-radius: 999px; padding: 0.25rem 0.85rem; font-size: 0.85rem; font-weight: 600; }
+    h1 { font-size: 1.9rem; margin: 0.75rem 0 0.5rem; }
+    h2 { color: var(--accent); margin-top: 2rem; border-bottom: 1px solid var(--border); padding-bottom: 0.4rem; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 1.2rem 1.5rem; margin: 1rem 0; }
+    a { color: var(--accent); }
+    footer { margin-top: 3rem; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--border); padding-top: 1.25rem; }
+  </style>
+</head>
+<body>
+<main>
+  <span class="badge">App Store Privacy Nutrition Label: Data Not Collected (未收集任何数据)</span>
+  <h1>DuoVouch（双安扣 / 雙安扣）隐私政策 / Privacy Policy</h1>
+  <p>Effective Date / 生效日期：2026-12-29 · <a href="index.html">Home</a> · <a href="whitepaper.html">Technical Whitepaper</a> · <a href="terms.html">Terms of Use</a> · <a href="checklist.html">60s Readiness Checklist</a></p>
+
+  <section class="card">
+    <h2>1. Zero Servers &amp; Zero Network Transmission / 零服务器与零网络传输</h2>
+    <p><strong>EN:</strong> DuoVouch does not own, operate, or connect to any application backend server. At runtime, DuoVouch initiates zero internet requests (aside from operating-system-managed Apple App Store StoreKit 2 receipt validation handled directly by Apple). All daily safe-word derivations execute 100% offline on your device.</p>
+    <p><strong>中文：</strong>DuoVouch（双安扣）不拥有、不运营也不连接任何业务后端服务器。应用在运行时不发起任何互联网请求（除操作系统底层由 Apple 直接托管的 App Store 原生 StoreKit 2 内购收据加密验证外）。所有每日问答口令均在您的设备本地 100% 纯离线计算生成。</p>
+  </section>
+
+  <section class="card">
+    <h2>2. Hardware-Isolated Local Storage / 本地硬件隔离存储</h2>
+    <p><strong>EN:</strong> Circle cryptographic master seeds are stored exclusively inside your device's encrypted iOS / watchOS Keychain marked strictly local to your device (<code>ThisDeviceOnly</code>) and are excluded from cloud keychain synchronization. Any optional 5-second voice reminder audio clip or trusted callback phone number you configure is stored locally inside your App Group sandbox container and is never transmitted to any server. Only when you explicitly invoke the system Share Sheet to send an AES-256-GCM encrypted <code>.duovouch</code> pairing file (or export a password-encrypted <code>.duovouchbackup</code> archive) is an encrypted copy of the circle metadata—including the circle seed, name, and any optional voice clip or callback number you attached—packaged into that file so the trusted recipient holding your one-time 12-digit activation code (or your backup password) can decrypt it onto their own local device. The developer has neither physical nor technical ability to access any user data.</p>
+    <p><strong>中文：</strong>家庭与团队守护圈配对种子仅存储于用户本机硬件级 Keychain 中（强制标记为仅限本设备读取，不随云端同步）；用户选填录制的 5 秒本机亲情语音备忘及回拨电话号码保存在本机应用沙盒容器内，绝不上传至任何服务器。仅当用户主动调用系统分享面板（Share Sheet）发送 AES-256-GCM 加密的 <code>.duovouch</code> 配对文件（或导出自设密码加密的 <code>.duovouchbackup</code> 备份包）时，圈子种子、名称及您选填附带的语音和回拨号码才会以密文形式封入该文件，仅供持有您一次性 12 位纯数字激活码（或备份密码）的受信任接收方解密至其本机存储。开发者在物理与技术上均无法访问、读取或恢复任何用户数据。</p>
+  </section>
+
+  <section class="card">
+    <h2>3. Zero Analytics, Tracking, or Third-Party SDKs / 零追踪分析与零第三方 SDK</h2>
+    <p><strong>EN:</strong> DuoVouch integrates zero third-party analytics, advertising, attribution, crash-reporting, or subscription middleware SDKs. No device identifiers, IP addresses, usage telemetry, contacts, or audio recordings are ever collected.</p>
+    <p><strong>中文：</strong>DuoVouch 未集成任何第三方统计分析、广告归因、崩溃收集或内购中转中间件 SDK，不收集任何设备标识符、通讯录、地理位置或使用行为遥测数据。</p>
+  </section>
+
+  <section class="card">
+    <h2>4. On-Demand System Permissions / 最小化按需系统权限</h2>
+    <ul>
+      <li><strong>Camera (相机):</strong> Requested strictly when scanning a face-to-face pairing QR code; raw frames are processed in memory and never saved.</li>
+      <li><strong>Microphone (麦克风):</strong> Requested strictly outside of phone calls when recording an optional 5-second local family reminder memo stored strictly on device.</li>
+      <li><strong>Photo Library Add-Only (相册仅写入):</strong> Requested strictly if you tap Save Image to save your offline Fridge Emergency Card image; DuoVouch never reads existing photos.</li>
+      <li><strong>Contacts (免通讯录权限):</strong> DuoVouch does NOT request Contacts permission; selecting a callback number uses iOS single-item read-only <code>CNContactPickerViewController</code>.</li>
+      <li><strong>Local Notifications (本地通知):</strong> Requested strictly if you opt into monthly local family drill reminders; scheduled locally on device with zero push tokens.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>5. Sealed Pairing Files &amp; Backups / 加密配对文件与备份</h2>
+    <p><strong>EN:</strong> A remote <code>.duovouch</code> pairing file (protocol v2) never contains the circle seed, circle name, voice clip or callback number in plain text. Those fields are encrypted on your device with AES-256-GCM under a key derived from a one-time 12-digit numeric activation code (PBKDF2-HMAC-SHA256, 600,000 iterations, random 16-byte salt). The activation code is shown only on the sender's screen and is never written into the file. Messaging services that relay or retain the file can read only the unencrypted outer header (protocol version, wordlist hash, the 6-character random circle ID, KDF parameters and salt) together with the AES-GCM ciphertext—never the seed, circle name, audio or phone number. Anyone who obtains <em>both</em> the file and its activation code can decrypt it, so the code must be read aloud only on a call you placed yourself to a saved number, or on live video. A <code>.duovouchbackup</code> file is encrypted the same way under a password you choose (its outer header omits circle IDs); the developer cannot recover a forgotten password.</p>
+    <p><strong>中文：</strong>异地 <code>.duovouch</code> 配对文件（协议 v2）不会以明文包含守护圈种子、守护圈名称、选填语音或回拨号码。这些内容在您的设备上使用一次性 12 位纯数字激活码派生的密钥（PBKDF2-HMAC-SHA256，600,000 次迭代，随机 16 字节盐）进行 AES-256-GCM 加密；激活码只显示在发送方屏幕上，绝不写入文件。转发或留存该文件的即时通讯服务只能看到未加密的外层文件头（协议版本、词表哈希、6 位随机圈号、KDF 参数与随机盐）及 AES-GCM 密文，无法读取种子、圈名、语音或电话号码。同时拿到文件<em>和</em>激活码的人可以解密，所以激活码只应在您主动拨打已保存号码的通话或实时视频中口头告知。<code>.duovouchbackup</code> 备份以您自设的密码同样加密（其外层头部不含圈号），开发者无法找回遗忘的密码。</p>
+  </section>
+
+  <section class="card">
+    <h2>6. Data Controller &amp; Purchases / 数据控制者与购买</h2>
+    <p><strong>EN:</strong> DuoVouch is published by the individual developer Allen Duan (the "developer"). Because the app transmits no personal data to the developer, the developer does not act as a controller or processor of any personal data generated in the app; all such data remains under your sole control on your devices. In-app purchases are processed entirely by Apple through StoreKit 2 under <a href="https://www.apple.com/legal/privacy/">Apple's Privacy Policy</a>; the developer receives only the aggregated, non-identifying sales reports Apple provides to all App Store developers. If you email the developer, your message and address are used solely to reply and are deleted once the matter is closed.</p>
+    <p><strong>中文：</strong>DuoVouch 由个人开发者 Allen Duan（下称“开发者”）发布。由于本应用不向开发者传输任何个人数据，开发者对应用内产生的任何个人数据均不担任控制者或处理者；该等数据始终仅由您在自己的设备上掌控。应用内购买完全由 Apple 通过 StoreKit 2 依据 <a href="https://www.apple.com/legal/privacy/">Apple 隐私政策</a>处理，开发者只获得 Apple 向所有开发者提供的汇总、不可识别的销售报表。若您通过电子邮件联系开发者，您的邮件与地址仅用于回复，事项结束后即删除。</p>
+  </section>
+
+  <section class="card">
+    <h2>7. Children / 儿童</h2>
+    <p><strong>EN:</strong> DuoVouch is a family-safety tool intended for adults and is not directed to children under 13 (or the minimum age of digital consent in your region). The developer does not knowingly collect personal information from children; because the app collects no personal information from anyone, no child data is ever received. This statement is provided for compliance with the U.S. Children's Online Privacy Protection Act (COPPA) and comparable laws.</p>
+    <p><strong>中文：</strong>DuoVouch 是面向成年人的家庭安全工具，并非面向 13 岁以下儿童（或您所在地区规定的数字同意最低年龄）设计。开发者不会在知情的情况下收集儿童个人信息；由于本应用不向任何人收集个人信息，开发者从不接收任何儿童数据。本声明依据美国《儿童在线隐私保护法》（COPPA）及类似法规作出。</p>
+  </section>
+
+  <section class="card">
+    <h2>8. Your Rights by Region / 各地区权利说明</h2>
+    <p><strong>EN:</strong> Under the EU/UK GDPR, Hong Kong's Personal Data (Privacy) Ordinance (Cap. 486), Taiwan's Personal Data Protection Act, Japan's Act on the Protection of Personal Information (APPI), Australia's Privacy Act 1988, New Zealand's Privacy Act 2020 and California's CCPA/CPRA, you have rights to access, correct and delete personal data held about you. Since the developer holds no personal data from the app, you exercise these rights directly: deleting a circle in Settings erases its seed from the Keychain and its voice clip and callback number from the app container on that device. Uninstalling removes the app container, but iOS may retain Keychain items until the device is erased, so delete your circles in the app before uninstalling. The developer does not sell or share personal information.</p>
+    <p><strong>中文：</strong>根据欧盟/英国 GDPR、香港《个人资料（私隐）条例》（第 486 章）、台湾《个人资料保护法》、日本《个人信息保护法》（APPI）、澳大利亚《1988 年隐私法》、新西兰《2020 年隐私法》及加州 CCPA/CPRA，您享有查阅、更正及删除个人数据的权利。由于开发者未持有任何来自本应用的个人数据，您可直接行使这些权利：在设置中删除守护圈，即可从该设备的 Keychain 抹除其种子，并从应用容器抹除语音与回拨号码。卸载应用会移除应用容器，但 iOS 可能保留 Keychain 项目直至设备被抹除，所以请先在应用内删除守护圈再卸载。开发者不出售也不共享任何个人信息。</p>
+  </section>
+
+  <section class="card">
+    <h2>9. Changes / 政策变更</h2>
+    <p><strong>EN:</strong> Any change to this policy will be published at this URL with a new effective date and noted in the App Store release notes. A change that would introduce data collection would also require a new App Store privacy label and your explicit in-app consent.</p>
+    <p><strong>中文：</strong>本政策的任何变更都将在本网址发布并更新生效日期，同时写入 App Store 版本说明。任何引入数据收集的变更，还须更新 App Store 隐私标签并在应用内取得您的明确同意。</p>
+  </section>
+
+  <footer>
+    Data controller &amp; support contact / 联系开发者：Allen Duan · <a href="mailto:ActOne.Allen@gmail.com">ActOne.Allen@gmail.com</a> · © 2026–2027 Allen Duan · DuoVouch (双安扣) v1.1 · Protocol v2
+  </footer>
+</main>
+</body>
+</html>

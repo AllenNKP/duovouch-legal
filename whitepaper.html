@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="apple-itunes-app" content="app-id=6853915226" />
+  <link rel="canonical" href="https://allennkp.github.io/duovouch-legal/whitepaper.html" />
+  <title>DuoVouch (双安扣) Protocol v2 — Cryptographic Architecture &amp; Test Vectors</title>
+  <style>
+    :root { --bg: #0b1220; --card: #121c2e; --border: #24344f; --text: #f3f6fc; --muted: #a6b4cc; --accent: #38bdf8; --ok: #34d399; --warn: #fbbf24; --code-bg: #080d17; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang HK", "PingFang SC", sans-serif; background: var(--bg); color: var(--text); line-height: 1.68; padding: 2rem 1.25rem 4rem; }
+    main { max-width: 940px; margin: 0 auto; }
+    header { border-bottom: 1px solid var(--border); padding-bottom: 1.5rem; margin-bottom: 2rem; }
+    .badge { display: inline-block; background: rgba(52, 211, 153, 0.15); color: var(--ok); border: 1px solid rgba(52, 211, 153, 0.4); border-radius: 999px; padding: 0.25rem 0.85rem; font-size: 0.85rem; font-weight: 600; }
+    h1 { font-size: 2rem; margin: 0.75rem 0 0.5rem; }
+    h2 { color: var(--accent); margin-top: 2.2rem; border-bottom: 1px solid var(--border); padding-bottom: 0.4rem; }
+    h3 { margin-top: 1.4rem; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 1.25rem 1.5rem; margin: 1rem 0; }
+    .warn { border-color: rgba(251, 191, 36, 0.5); }
+    .warn h3 { color: var(--warn); margin-top: 0; }
+    pre, code { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 0.88rem; }
+    pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 10px; padding: 1rem; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.93rem; }
+    th, td { border: 1px solid var(--border); padding: 0.55rem 0.75rem; text-align: left; vertical-align: top; }
+    th { background: rgba(56, 189, 248, 0.1); }
+    a { color: var(--accent); }
+    footer { margin-top: 3rem; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--border); padding-top: 1.25rem; }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <span class="badge">Offline · Zero Servers · Apple CryptoKit · Protocol v2 · wordCount=161 · wlHash=cbbd</span>
+    <h1>DuoVouch（双安扣 / 雙安扣）技术白皮书与标准测试向量</h1>
+    <p>Cryptographic Challenge-Response Architecture, Sealed Pairing Files &amp; Deterministic Test Vectors — Protocol v2</p>
+    <p><a href="index.html">Home（首页）</a> · <a href="privacy.html">Privacy Policy（隐私政策）</a> · <a href="terms.html">Terms of Use（使用条款与免责声明）</a> · <a href="checklist.html">60s Readiness Checklist（家庭核实自测）</a></p>
+  </header>
+
+  <section>
+    <h2>1. Threat Model / 威胁模型</h2>
+    <div class="card">
+      <p><strong>EN:</strong> Urgent phone impersonators combine unverified caller-ID displays with invented medical or financial emergencies. DuoVouch gives two trusted devices a shared 256-bit secret. From it, each device derives the same daily household words fully offline. A caller who cannot give the right answer word is not verified. DuoVouch is an <em>offline identity verification aid</em>: it adds a shared cryptographic check that an outside caller without the hardware seed cannot guess. It does not guarantee that losses cannot happen.</p>
+      <p><strong>中文：</strong>突发紧急来电往往结合未经核实的来电号码显示与虚构紧急事件制造紧迫感。DuoVouch 让两台受信任的设备共享一个 256 位密钥，双方据此在完全离线的情况下算出同一组每日生活物品口令；答不出正确回答词的来电者即未通过核验。DuoVouch 定位为<em>离线身份核验辅助工具</em>：它增加一道无本机密钥者无法猜中的约定核对步骤，但不担保免受损失。</p>
+    </div>
+    <table>
+      <thead><tr><th>Attack / 攻击</th><th>v2 defence / v2 防护</th></tr></thead>
+      <tbody>
+        <tr><td>Impersonator with no shared secret / 无本机共享种子的冒充来电者</td><td>Cannot produce the day's answer word (1 in 160 chance per guess). / 无法说出当日回答词（盲猜成功率 1/160）。</td></tr>
+        <tr><td>"Oracle" relay: impersonator calls the member pretending to be the elder, asks the member to say the words, then replays them to the elder / “预言机”中继：冒充者假扮长辈致电子女套取口令，再转述给长辈</td><td>Direction separation: the words the member <em>answers</em> are never the words the elder <em>expects</em> from a caller. The member UI says: if someone calls asking you to verify, ask your question first; never reveal your answer first. / 方向隔离：子女端用于“回答”的词绝不是长辈端等待来电者说出的词；子女端界面提示：家人来电要求核实时，先反问，勿先报出底牌。</td></tr>
+        <tr><td>Messaging server keeps the remote pairing file / 即时通讯服务器留存配对文件</td><td>The file is sealed with AES-256-GCM under a key from a one-time 12-digit numeric activation code that is never in the file (§5). / 文件以一次性 12 位纯数字激活码派生的密钥加密，激活码不在文件内（§5）。</td></tr>
+        <tr><td>Impersonator phones the elder and dictates a fake activation code / 陌生来电口述假激活码诱导绑定</td><td>Remote pairing uses 1-step 12-digit (10¹²) PBKDF2-600k AES-256-GCM authenticated binding obtained ONLY by calling back a saved phone number (or live video) oneself. A file from an outside caller cannot decrypt under the real family member's code, and the post-bind SAS consistency check (§4) exposes any swapped file + code pair. / 异地配对要求先挂断并亲自回拨通讯录已保存号码（或实时视频）获取 12 位激活码完成一步认证绑定；被调包文件无法用真亲友激活码解密，且绑定后 SAS 一致性核对（§4）可立即暴露假文件。</td></tr>
+        <tr><td>Silent overwrite of an existing circle / 静默覆盖已有守护圈</td><td>Importing an existing circle ID requires the 3-second hold (or 5-tap accessible alternative) admin confirmation. / 导入相同圈号必须通过长按 3 秒（或连点 5 下无障碍替代）管理确认。</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>2. Daily Derivation / 每日口令派生</h2>
+    <ul>
+      <li><strong>Master seed / 主种子:</strong> 32 bytes from <code>SymmetricKey(size: .bits256)</code>. Stored in the Keychain with <code>kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly</code>; never synchronised to iCloud Keychain. / 由系统安全随机源生成 32 字节，存于 Keychain（仅本设备，不经 iCloud 钥匙串同步）。</li>
+      <li><strong>EpochDay / 纪元日:</strong> <code>t</code> = Unix seconds; <code>Δtz</code> = the circle's fixed UTC offset in seconds, locked at pairing (range −43200…50400, so daylight-saving changes have no effect); day rolls over at 04:00 local anchor time; floor division. / 配对时锁定家庭基准时区的固定秒偏移，04:00 换日，向负无穷取整：
+        <pre>D = floor((t + Δtz − 14400) / 86400)</pre></li>
+      <li><strong>HKDF-SHA256:</strong> salt <code>"com.allenduan.duovouch.v2"</code>, IKM = seed, 32-byte output, one subkey per info tag. Order matters (it is also the probing order):
+        <pre>1 duovouch.v2.a2b.primary.ask   5 duovouch.v2.b2a.primary.ask
+2 duovouch.v2.a2b.primary.ans   6 duovouch.v2.b2a.primary.ans
+3 duovouch.v2.a2b.backup.ask    7 duovouch.v2.b2a.backup.ask
+4 duovouch.v2.a2b.backup.ans    8 duovouch.v2.b2a.backup.ans
+SAS:          duovouch.v2.sas.&lt;circleID&gt;   (HMAC message "SAS-V2")
+Fingerprint:  duovouch.v2.diagnostic</pre>
+        <code>a2b</code> = alpha (circle creator) asks, beta (joiner) answers; <code>b2a</code> = the reverse. / <code>a2b</code> 为创建方（alpha）提问、加入方（beta）回答；<code>b2a</code> 反之。</li>
+      <li><strong>Index mapping / 下标映射:</strong> <code>D_be</code> = signed 64-bit big-endian bytes of <code>D</code>. For each subkey in order: <code>mac = HMAC-SHA256(subkey, D_be)</code>, <code>idx = uint32_be(mac[0..4]) mod N</code> with <code>N = 161</code>. Modulo bias is below 4×10⁻⁸. If <code>idx</code> was already used today, step <code>idx = (idx + 1) mod N</code> until free. All 8 daily indices are therefore pairwise distinct (verified by test over 10,001 days × 5 seeds). / 取前 4 字节大端无符号整数对 161 取模（偏差 &lt; 4×10⁻⁸）；若与当日已用下标冲突则线性 +1 探测，保证 8 个下标两两不同。</li>
+      <li><strong>Caller / callee rule / 主叫被叫规则:</strong> When <em>I receive</em> a call, my screen shows the question I ask and the answer I expect (my own ask pair). When <em>I place</em> a call, my screen shows the answer I must give (the other side's ask pair). <code>challenge(for: side)</code> and <code>response(for: side)</code> in <code>DailyVouchSet</code> implement this. / 我接到来电时，屏幕显示我要问的词与我应听到的回答；我主动去电时，屏幕显示对方会问的词与我该回答的词。</li>
+      <li><strong>Backup pair / 备用口令:</strong> each direction has a second, independent pair for the same day, used if the primary pair was spoken in a place where it may have been overheard. / 每个方向同日另有一组独立备用问答，用于主口令可能已被旁人听到时。</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>3. Word List / 词表</h2>
+    <p><code>wordlist_v2.json</code> holds 161 concrete, everyday objects. Each row names the same object in English, Simplified Chinese, Hong Kong Traditional Chinese (Cantonese usage), Taiwan Traditional Chinese, Japanese and Spanish, and binds one SF Symbol available on iOS 17 / watchOS 10. <code>Scripts/validate_wordlist.py</code> enforces: unique symbols and words, length limits (en/es 3–12 characters, zh 2–4, ja 1–8), no taboo characters (including Cantonese homophone taboos such as 書, 扇, 白, 钟/鐘, 梨, 伞/傘, 四, 死), no Mandarin same-character clusters, no confusable English rhyme pairs, no regional Spanish words. <code>wlHash</code> = the first 4 hex digits of SHA-256 over the canonical concept sequence <code>"id:sf_symbol:en_lower\n"</code> = <code>cbbd</code> (decoupled from localized display strings so future typo fixes never break already-paired circles; raw file <code>displayRevision = ac50</code>). Both devices refuse to pair if their wlHash differs.</p>
+    <p>词表共 161 个具象日常物件，每行在 6 个语言区指向同一物件并绑定 iOS 17 / watchOS 10 可用的 SF Symbol；校验脚本强制执行唯一性、字数上限、忌讳字（含粤语谐音忌讳）、普通话同字扎堆、英语押韵易混、西语地域词等规则。双方 wlHash 不一致时拒绝配对。</p>
+  </section>
+
+  <section>
+    <h2>4. Pairing SAS / 配对核对码</h2>
+    <p><code>mac = HMAC-SHA256(HKDF(seed, "duovouch.v2.sas.&lt;circleID&gt;"), "SAS-V2")</code>; icon 1 = <code>uint32_be(mac[0..4]) mod N</code>; icon 2 = <code>uint32_be(mac[4..8]) mod N</code> (if equal, +17 mod N); PIN = <code>uint32_be(mac[8..12]) mod 10000</code>, 4 digits. For face-to-face QR pairing, both screens compare the two icons plus 4-digit PIN before saving; for remote <code>.duovouch</code> file pairing (where AES-256-GCM under the 12-digit code extracted via a saved-number phone call already authenticates the payload in 1 step), both devices surface the same deterministic SAS badge as a post-bind consistency check so users can confirm seed parity aloud at any time. Circle IDs are 6 characters from the 32-character alphabet (≈ 1.07×10⁹ values) and collisions with existing circles are refused. / 面对面扫码时双方核对双图标与 4 位码后保存；异地加密配对文件由已存号码通话取得的 12 位激活码一步完成 AES-256-GCM 认证绑定，并在绑定后展示一致的 SAS 核对码供双方随时复核种子一致性。</p>
+  </section>
+
+  <section>
+    <h2>5. Sealed Remote Pairing File (<code>.duovouch</code>) / 异地加密配对文件</h2>
+    <h3>5.1 One-Step 12-Digit Authenticated Binding / 12 位激活码一步认证绑定</h3>
+    <p>12 ASCII digits drawn uniformly by the system CSPRNG from <code>000000000000</code>–<code>999999999999</code> (10¹² values ≈ 39.86 bits). Displayed as <code>1234 - 5678 - 9012</code> on the sender's screen only (after the file-only share sheet closes) and obtained by the receiver via an outbound phone call to a saved contact number (or live video). Entering the 12 digits on the large 4-4-4 pure numeric keypad authenticates the AES-256-GCM tag and completes circle binding in a single friction-free step, followed by a non-blocking post-bind SAS consistency summary. / 激活码由系统安全随机源均匀抽取 12 位纯数字（10¹² 空间 ≈ 39.86 比特），在文件分享面板关闭后以 <code>1234 - 5678 - 9012</code> 分组显示在发送方屏幕；接收方通过主动拨打已保存号码通话获取该 12 位数字，在大字纯数字键盘输入后一步完成 PBKDF2-600k + AES-256-GCM 认证解密与绑定，并支持绑定后核对 SAS 一致性摘要。</p>
+    <h3>5.2 Outer header (JSON, ≤ 32,768 bytes total) / 外层头部</h3>
+    <pre>{
+  "v": 2,
+  "kind": "pairing",
+  "wlHash": "cbbd",
+  "circleID": "K9F2Q7",
+  "kdf": "PBKDF2-HMAC-SHA256",
+  "iterations": 600000,
+  "saltBase64": "&lt;16 random bytes&gt;",
+  "sealBase64": "&lt;AES-GCM combined: 12-byte nonce ‖ ciphertext ‖ 16-byte tag&gt;"
+}</pre>
+    <p>The reader checks the size first, then the version, kind, wordlist hash and circle-ID format, and rejects any <code>iterations</code> value other than 600000 (no downgrade to a cheaper KDF).</p>
+    <h3>5.3 Key, AAD and padded inner plaintext / 密钥、附加认证数据与内层元数据填充</h3>
+    <pre>key = PBKDF2-HMAC-SHA256(activationCode, salt, 600000, 32 bytes)
+aad = UTF8("duovouch.v2.pairing|" + wlHash + "|" + circleID)
+inner = "DVP2" ‖ uint32_be(len(paddedMeta)) ‖ paddedMeta ‖ voiceAAC
+paddedMeta = JSON PairingPayload (without voice field, padded with trailing
+             ASCII spaces to a fixed minimum metadata block so ciphertext
+             length never leaks circle-name length or callback presence):
+             v, wlHash, circleID, circleName, seedBase64, anchorTZOffsetSec,
+             regionCode, creatorPreset, receiverPreset?, creatorSide, callbackE164?, expiresAtUnix</pre>
+    <p>Because the header fields are bound as AAD, editing the visible circle ID or wordlist hash makes decryption fail. Inner JSON metadata padding prevents passive observers from inferring circle-name character count or whether an E.164 callback number is attached from ciphertext byte length while remaining valid UTF-8 JSON for all Protocol v2 decoders. The optional voice clip is at most 22,528 bytes (about 5 s of 16 kHz mono AAC at 24 kbps plus container overhead). <code>expiresAtUnix</code> = creation time + 72 h; the app refuses expired files. Any decryption failure (wrong code, tampering, truncation) returns the same "activation code incorrect" error, and the app locks entry for 60 s after 5 wrong attempts.</p>
+    <p>头部字段作为 AAD 参与认证，改动可见的圈号或词表哈希都会导致解密失败；内层 JSON 元数据填充消除密文长度对圈名字数或是否附带回拨号码的侧信道暴露，且对所有协议 v2 解码器保持完全向后兼容。选填语音最多 22,528 字节；文件创建 72 小时后过期；解密失败一律报“激活码不正确”，连续输错 5 次锁定 60 秒。</p>
+    <h3>5.4 Face-to-face QR / 面对面二维码</h3>
+    <p>The face-to-face QR (<code>duovouch://p?v=2&amp;…&amp;s=&lt;seed base64url&gt;</code>) carries the seed in plain text because it is shown only in person. The screen raises brightness, hides the code automatically after 90 seconds and warns against screenshots. Demo circles can never be exported by QR or file. / 面对面二维码只在当面展示，因此直接携带种子；页面自动提亮、90 秒后自动隐藏并提示勿截图；示例圈永远无法导出。</p>
+  </section>
+
+  <section>
+    <h2>6. Encrypted Backup (<code>.duovouchbackup</code>) / 加密换机备份</h2>
+    <p>JSON envelope <code>{v: 2, kind: "backup", kdf, iterations: 600000, saltBase64, sealBase64}</code>. The key is PBKDF2-HMAC-SHA256 (600,000 iterations, random 16-byte salt) over a user password of at least 8 characters; AES-256-GCM with AAD <code>"duovouch.v2.backup"</code>. Files over 16 MB are rejected before parsing. Demo circles are never included. A wrong password and a corrupted file produce the same error. / 用户自设至少 8 位密码，600,000 次 PBKDF2 + AES-256-GCM；超过 16 MB 直接拒绝；不包含示例圈。</p>
+  </section>
+
+  <section>
+    <h2>7. Locked Reference Test Vector / 标准锁定测试向量</h2>
+    <p>Inputs: seed = 32 × <code>0x42</code>; <code>t = 1798588800</code>; <code>Δtz = 28800</code> (UTC+8); circle ID <code>K9F2Q7</code>. Checked by <code>DuoVouchCoreTests.testStandardCryptographicVectorLockV2</code> and independently by <code>Scripts/verify_test_vector.py</code>.</p>
+    <table>
+      <thead><tr><th>Output</th><th>Value</th><th>Word (wlHash cbbd): en / 简 / 港 / 台 / 日 / es</th></tr></thead>
+      <tbody>
+        <tr><td>epochDay</td><td><code>20817</code></td><td>—</td></tr>
+        <tr><td>a2b primary ask</td><td><code>96</code></td><td><code>airplane</code> — Airplane / 飞机 / 飛機 / 飛機 / 飛行機 / Avión</td></tr>
+        <tr><td>a2b primary answer</td><td><code>155</code></td><td><code>newspaper.fill</code> — Newspaper / 报纸 / 報紙 / 報紙 / 新聞 / Periódico</td></tr>
+        <tr><td>a2b backup ask</td><td><code>122</code></td><td><code>radio.fill</code> — Radio / 收音机 / 收音機 / 收音機 / ラジオ / Radio</td></tr>
+        <tr><td>a2b backup answer</td><td><code>25</code></td><td><code>leaf.fill</code> — Leaf / 树叶 / 樹葉 / 樹葉 / 葉っぱ / Hoja</td></tr>
+        <tr><td>b2a primary ask</td><td><code>121</code></td><td><code>headphones</code> — Headphones / 耳机 / 耳筒 / 耳機 / ヘッドホン / Auriculares</td></tr>
+        <tr><td>b2a primary answer</td><td><code>139</code></td><td><code>cooktop.fill</code> — Stove / 灶台 / 煮食爐 / 瓦斯爐 / コンロ / Estufa</td></tr>
+        <tr><td>b2a backup ask</td><td><code>101</code></td><td><code>chandelier.fill</code> — Chandelier / 吊灯 / 吊燈 / 吊燈 / シャンデリア / Candelabro</td></tr>
+        <tr><td>b2a backup answer</td><td><code>115</code></td><td><code>theatermasks.fill</code> — Masks / 面具 / 面具 / 面具 / 仮面 / Máscaras</td></tr>
+        <tr><td>SAS("K9F2Q7")</td><td>icons <code>(51, 120)</code>, PIN <code>7620</code></td><td><code>basket.fill</code> Basket / 竹篮 + <code>megaphone.fill</code> Megaphone / 扩音器</td></tr>
+        <tr><td>Diagnostic fingerprint</td><td><code>80E6</code></td><td>first 2 bytes of HMAC(HKDF(seed, "duovouch.v2.diagnostic"), D_be); one-way</td></tr>
+        <tr><td>PBKDF2 key ("123456789012", salt 16 × 0x11, 600000)</td><td colspan="2"><code>8e5cc97b32ee04905767400f39945966f060751ee6a87f3cc8c1f05b61ad965c</code></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>8. Independent Python Verifier / Python 独立验算</h2>
+    <p>Standard library only. The full version with exit codes is <code>Scripts/verify_test_vector.py</code> in the repository.</p>
+    <pre>#!/usr/bin/env python3
+import hashlib, hmac, struct
+SALT, N = b"com.allenduan.duovouch.v2", 161
+ORDER = [f"duovouch.v2.{d}.{s}.{r}".encode() for d in ("a2b", "b2a")
+         for s in ("primary", "backup") for r in ("ask", "ans")]
+
+def hkdf(ikm, info, n=32):
+    prk, okm, t, i = hmac.new(SALT, ikm, hashlib.sha256).digest(), b"", b"", 1
+    while len(okm) &lt; n:
+        t = hmac.new(prk, t + info + bytes([i]), hashlib.sha256).digest(); okm += t; i += 1
+    return okm[:n]
+
+def u32(b): return struct.unpack("&gt;I", b)[0]
+
+def vector(seed, ts, tz, cid):
+    day = (ts + tz - 14400) // 86400
+    msg, used, out = struct.pack("&gt;q", day), set(), []
+    for info in ORDER:
+        idx = u32(hmac.new(hkdf(seed, info), msg, hashlib.sha256).digest()[:4]) % N
+        while idx in used: idx = (idx + 1) % N
+        used.add(idx); out.append(idx)
+    m = hmac.new(hkdf(seed, f"duovouch.v2.sas.{cid}".encode()), b"SAS-V2", hashlib.sha256).digest()
+    s1, s2 = u32(m[0:4]) % N, u32(m[4:8]) % N
+    if s2 == s1: s2 = (s2 + 17) % N
+    fp = hmac.new(hkdf(seed, b"duovouch.v2.diagnostic"), msg, hashlib.sha256).digest()[:2].hex().upper()
+    return day, out[:4], out[4:], (s1, s2, f"{u32(m[8:12]) % 10000:04d}"), fp
+
+print(vector(b"\x42" * 32, 1798588800, 28800, "K9F2Q7"))
+# (20817, [96, 155, 122, 25], [121, 139, 101, 115], (51, 120, '7620'), '80E6')
+print(hashlib.pbkdf2_hmac("sha256", b"123456789012", b"\x11" * 16, 600000, 32).hex())
+# 8e5cc97b32ee04905767400f39945966f060751ee6a87f3cc8c1f05b61ad965c</pre>
+  </section>
+
+  <section>
+    <h2>9. Honest Limits / 已知局限（如实披露）</h2>
+    <div class="card warn">
+      <h3>Read before relying on DuoVouch / 依赖本工具前请阅读</h3>
+      <ul>
+        <li><strong>File + code = seed.</strong> Anyone who holds both the <code>.duovouch</code> file and its activation code can decrypt it offline; the 72-hour expiry only stops reuse inside the app. Read the code aloud only on a call you placed to a saved number, or on live video. / 同时拿到文件与激活码即可离线解密；72 小时过期只限制在应用内重复导入。</li>
+        <li><strong>Offline guessing cost.</strong> 39.9-bit 12-digit code × 600,000 PBKDF2 iterations. A current high-end GPU computes roughly 15,000 guesses per second at this cost, so a full search takes about 2.4 GPU-years (about 1.2 GPU-years on average). An attacker who also holds the file and rents 100 GPUs would need about 4–9 days. This is why pairing should finish soon after sending, and why an old file must never be re-shared. / 单张高端 GPU 约每秒 1.5 万次猜测，穷举约 2.4 GPU 年；若攻击者同时取得文件并租用 100 张 GPU，约需 4–9 天。因此发送后应尽快完成配对，且不要重复转发旧文件。</li>
+        <li><strong>Real-time relay.</strong> An impersonator who simultaneously talks to both family members could, in theory, relay questions and answers between them in real time. Direction separation plus the "ask first, never answer first" rule makes this much harder but cannot rule it out. / 冒充者若同时与两位家人实时通话，理论上可在两条线路之间中转问答；方向隔离与“先问、勿先答”规则能大幅提高难度，但不能完全排除。</li>
+        <li><strong>Overheard words.</strong> A word said aloud in public may be overheard. Use the day's backup pair if that happens; the words change every day at 04:00. / 口令在公共场合说出可能被旁人听到，此时请改用当日备用口令；口令每天 04:00 更换。</li>
+        <li><strong>Compromised device.</strong> A device that is left unlocked in an untrusted person's hands exposes the local seed. / 若设备在未锁定状态下落入他人之手，本机种子可能暴露。</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    DuoVouch (双安扣 / 雙安扣) v1.1 · Protocol v2 · Bundle ID <code>com.allenduan.duovouch</code> · Contact: <a href="mailto:ActOne.Allen@gmail.com">ActOne.Allen@gmail.com</a> · © 2026–2027 Allen Duan
+  </footer>
+</main>
+</body>
+</html>

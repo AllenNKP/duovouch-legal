@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="apple-itunes-app" content="app-id=6853915226" />
+  <link rel="canonical" href="https://allennkp.github.io/duovouch-legal/" />
+  <title>DuoVouch（双安扣 / 雙安扣）— 100% 离线家庭合符口令与财务汇款双签核验</title>
+  <meta name="description" content="100% 纯离线零服务器、App Store「未收集任何数据」的家庭每日约定口令与财务汇款双签身份核验工具。支持 iPhone 与 Apple Watch 跨 6 语系凌晨 4 点自动同物换词。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="DuoVouch（双安扣）— 亲友急电先对合符 · 100% 离线身份核验" />
+  <meta property="og:description" content="100% 纯离线 · 零服务器 · 磨砂防说漏双步核验 · 6 语种跨国同物同步 · 第 1 个家庭守护圈永久免费。" />
+  <meta property="og:url" content="https://allennkp.github.io/duovouch-legal/" />
+  <meta name="twitter:card" content="summary" />
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@graph":[
+    {"@type":"SoftwareApplication","name":"DuoVouch","alternateName":["双安扣","雙安扣"],"operatingSystem":"iOS 17.0+, watchOS 10.0+","applicationCategory":"UtilitiesApplication","downloadUrl":"https://apps.apple.com/app/id6853915226","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},
+    {"@type":"FAQPage","mainEntity":[
+      {"@type":"Question","name":"DuoVouch 双安扣如何在零联网下帮助家人核实紧急来电身份？","acceptedAnswer":{"@type":"Answer","text":"配对设备仅在本机硬件钥匙串（ThisDeviceOnly）保存 256 位种子，每日按基准时区凌晨 04:00 离线派生双向隔离的生活物品问答词；标准答案默认隐藏在青玉磨砂密封层下，彻底杜绝长辈慌乱时顺嘴说漏底牌。"}},
+      {"@type":"Question","name":"DuoVouch 会收集个人信息或上传通讯录吗？","acceptedAnswer":{"@type":"Answer","text":"完全不会。应用 100% 纯离线运行，零服务器、零账号、零第三方统计 SDK，获 App Store「未收集任何数据（Data Not Collected）」隐私标签。"}}
+    ]}
+  ]}
+  </script>
+  <style>
+    :root {
+      --bg: #F8F7F3; --card: #FFFFFF; --surface-2: #F1EFE8;
+      --border: rgba(180, 138, 62, 0.28); --groove: rgba(16, 32, 39, 0.14);
+      --text: #102027; --muted: #546E7A;
+      --jade: #0F766E; --jade-soft: rgba(15, 118, 110, 0.10);
+      --gold: #B48A3E; --gold-soft: rgba(180, 138, 62, 0.14);
+      --safe: #15803D; --safe-soft: rgba(21, 128, 61, 0.10);
+      --danger: #B91C1C; --danger-soft: rgba(185, 28, 28, 0.09);
+      --seal-bg: linear-gradient(155deg, rgba(15, 118, 110, 0.09), rgba(180, 138, 62, 0.11));
+      --shadow: 0 12px 32px rgba(16, 32, 39, 0.06);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #080A0F; --card: #111622; --surface-2: #171E2E;
+        --border: rgba(148, 163, 184, 0.22); --groove: rgba(148, 163, 184, 0.22);
+        --text: #F1F5F9; --muted: #94A3B8;
+        --jade: #38BDF8; --jade-soft: rgba(56, 189, 248, 0.13);
+        --gold: #E2B96F; --gold-soft: rgba(226, 185, 111, 0.15);
+        --safe: #4ADE80; --safe-soft: rgba(74, 222, 128, 0.14);
+        --danger: #F87171; --danger-soft: rgba(248, 113, 113, 0.14);
+        --seal-bg: linear-gradient(155deg, rgba(56, 189, 248, 0.12), rgba(15, 23, 42, 0.85));
+        --shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text); line-height: 1.65;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang HK", "PingFang SC", "Hiragino Sans", sans-serif;
+      padding: 2rem 1.15rem 3.5rem;
+    }
+    main { max-width: 860px; margin: 0 auto; }
+    .topbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      background: var(--jade-soft); color: var(--jade);
+      border: 1px solid var(--border); border-radius: 999px;
+      padding: 0.32rem 0.92rem; font-size: 0.83rem; font-weight: 700;
+    }
+    .lang-btn {
+      background: var(--card); border: 1px solid var(--border); color: var(--text);
+      border-radius: 999px; padding: 0.38rem 1rem; font-size: 0.86rem; font-weight: 600; cursor: pointer;
+    }
+    .hero { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 1.6rem; align-items: center; margin: 1.6rem 0 2rem; }
+    @media (max-width: 740px) { .hero { grid-template-columns: 1fr; } }
+    .brand-row { display: flex; align-items: center; gap: 0.85rem; margin-bottom: 0.6rem; }
+    h1 { font-size: 2.05rem; line-height: 1.24; margin: 0.35rem 0 0.65rem; letter-spacing: -0.02em; }
+    .lead { color: var(--muted); font-size: 1.03rem; margin: 0 0 1.2rem; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      background: var(--jade); color: #06131A;
+      padding: 0.78rem 1.35rem; border-radius: 999px; font-weight: 700; text-decoration: none;
+    }
+    @media (prefers-color-scheme: light) { .btn-primary { color: #FFFFFF; } }
+    .btn-secondary {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      background: var(--card); color: var(--text); border: 1px solid var(--border);
+      padding: 0.75rem 1.2rem; border-radius: 999px; font-weight: 600; text-decoration: none;
+    }
+    /* Interactive Daily Tally Demo Card */
+    .tally-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 24px;
+      box-shadow: var(--shadow); overflow: hidden; position: relative;
+    }
+    .tally-top { padding: 1.35rem 1.35rem 1.15rem; text-align: center; }
+    .tally-step { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.08em; color: var(--muted); text-transform: uppercase; }
+    .tally-pill {
+      display: inline-block; margin: 0.55rem 0 0.25rem; padding: 0.2rem 0.75rem;
+      border-radius: 999px; background: var(--gold-soft); color: var(--gold); font-size: 0.8rem; font-weight: 700;
+    }
+    .tally-word { font-size: 2.35rem; font-weight: 800; letter-spacing: -0.02em; margin: 0.1rem 0 0.2rem; }
+    .tally-sub { font-size: 0.83rem; color: var(--muted); }
+    .perforation {
+      position: relative; height: 20px; display: flex; align-items: center; justify-content: center;
+    }
+    .perforation::before, .perforation::after {
+      content: ""; position: absolute; width: 18px; height: 18px; border-radius: 50%;
+      background: var(--bg); border: 1px solid var(--border); top: 1px;
+    }
+    .perforation::before { left: -10px; }
+    .perforation::after { right: -10px; }
+    .perf-line { width: calc(100% - 36px); border-top: 1.5px dashed var(--groove); }
+    .tally-seal {
+      width: 100%; border: none; background: var(--seal-bg); color: var(--text);
+      padding: 1.35rem 1.2rem; text-align: center; cursor: pointer; font-family: inherit;
+    }
+    .seal-ring {
+      width: 38px; height: 38px; border-radius: 50%; margin: 0 auto 0.45rem;
+      border: 1.5px solid var(--gold); display: flex; align-items: center; justify-content: center;
+      font-weight: 800; color: var(--jade); background: var(--card);
+    }
+    .tally-revealed { display: none; padding: 1.15rem 1.25rem 1.3rem; text-align: center; background: var(--surface-2); }
+    .tally-card.open .tally-seal { display: none; }
+    .tally-card.open .tally-revealed { display: block; }
+    .ans-word { font-size: 1.95rem; font-weight: 800; color: var(--jade); margin: 0.2rem 0 0.65rem; }
+    .mini-actions { display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap; }
+    .mini-btn {
+      border-radius: 999px; padding: 0.42rem 0.85rem; font-size: 0.8rem; font-weight: 700;
+      border: 1px solid transparent; cursor: pointer; font-family: inherit;
+    }
+    .mini-danger { background: var(--danger-soft); color: var(--danger); border-color: var(--danger); }
+    .mini-safe { background: var(--safe-soft); color: var(--safe); border-color: var(--safe); }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 1.2rem 0; }
+    @media (max-width: 740px) { .grid-3 { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+      padding: 1.25rem 1.4rem; margin: 1rem 0; box-shadow: var(--shadow);
+    }
+    .card h2, .card h3 { margin-top: 0; }
+    .doc-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.85rem; margin-top: 0.75rem; }
+    @media (max-width: 640px) { .doc-grid { grid-template-columns: 1fr; } }
+    .doc-link {
+      display: block; padding: 0.9rem 1.05rem; border-radius: 14px;
+      background: var(--surface-2); border: 1px solid var(--border); text-decoration: none; color: var(--text);
+    }
+    .doc-link strong { color: var(--jade); display: block; margin-bottom: 0.2rem; }
+    .doc-link span { font-size: 0.86rem; color: var(--muted); }
+    a { color: var(--jade); text-decoration: none; font-weight: 600; }
+    a:hover { text-decoration: underline; }
+    footer { margin-top: 2.4rem; color: var(--muted); font-size: 0.88rem; border-top: 1px solid var(--border); padding-top: 1.15rem; }
+    [data-lang="en"] { display: none; }
+    body.en [data-lang="zh"] { display: none; }
+    body.en [data-lang="en"] { display: block; }
+    body.en span[data-lang="en"] { display: inline; }
+    body.en span[data-lang="zh"] { display: none; }
+  </style>
+</head>
+<body>
+<main>
+  <div class="topbar">
+    <span class="badge">
+      <span data-lang="zh">100% 纯离线 · 零服务器 · App Store「未收集任何数据」</span>
+      <span data-lang="en">100% Offline · Zero Servers · App Store "Data Not Collected"</span>
+    </span>
+    <button class="lang-btn" type="button" onclick="document.body.classList.toggle('en')">中文 / English</button>
+  </div>
+
+  <section class="hero">
+    <div>
+      <div class="brand-row">
+        <svg width="52" height="52" viewBox="0 0 64 64" aria-hidden="true">
+          <rect x="2" y="2" width="60" height="60" rx="15" fill="var(--card)" stroke="var(--border)" stroke-width="2" />
+          <circle cx="26" cy="34" r="13" fill="none" stroke="var(--gold)" stroke-width="5.5" />
+          <circle cx="38" cy="30" r="13" fill="none" stroke="var(--jade)" stroke-width="5.5" />
+          <path d="M 27 21 A 13 13 0 0 1 38 28" fill="none" stroke="var(--gold)" stroke-width="5.8" stroke-linecap="round" />
+        </svg>
+        <div>
+          <strong style="font-size:1.15rem;">DuoVouch · 双安扣</strong>
+          <div style="font-size:0.84rem;color:var(--muted);">iOS 17+ · watchOS 10+ · Protocol v2</div>
+        </div>
+      </div>
+
+      <div data-lang="zh">
+        <h1>亲友急电先对合符，<br/>本机每天凌晨 4 点自动换的离线约定口令。</h1>
+        <p class="lead">专为保护父母长辈与财务汇款双签设计。古有虎符玉扣合符验真，今有双安扣：提问词大字直读，答案底牌磨砂遮蔽防顺嘴说漏；飞行模式下跨 6 种语言同物精准同步。不含任何云端账号或联网服务，第 1 个家庭双人圈永久免费。</p>
+      </div>
+      <div data-lang="en">
+        <h1>Verify Urgent Calls Offline—<br/>With Your Family's Daily Shared Tally.</h1>
+        <p class="lead">Built for elder call verification and finance wire dual-sign. Ask the bold daily household object word while the expected answer stays veiled behind a frosted seal so panicked family members never blurt it out. Works 100% offline in Airplane Mode across 6 languages. First family circle free forever.</p>
+      </div>
+
+      <div class="cta-row">
+        <a class="btn-primary" href="https://apps.apple.com/app/id6853915226">
+          <span data-lang="zh">在 App Store 免费下载 →</span>
+          <span data-lang="en">Download on the App Store →</span>
+        </a>
+        <a class="btn-secondary" href="checklist.html">
+          <span data-lang="zh">60 秒家庭核验自测 &amp; 冰箱卡</span>
+          <span data-lang="en">60s Family Check &amp; Fridge Card</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Interactive Pure-Static Tally Card Micro-Demo -->
+    <div id="demoCard" class="tally-card" aria-live="polite">
+      <div class="tally-top">
+        <div class="tally-step">01 / <span data-lang="zh">今日合符卡 · 交互体验</span><span data-lang="en">DAILY TALLY · LIVE PREVIEW</span></div>
+        <div class="tally-pill"><span data-lang="zh">来电先问对方</span><span data-lang="en">Ask the Caller First</span></div>
+        <div class="tally-word">🎧 <span data-lang="zh">耳机</span><span data-lang="en">Headphones</span></div>
+        <div class="tally-sub"><span data-lang="zh">日 ヘッドホン · 粤 耳筒 · 西 Auriculares</span><span data-lang="en">zh 耳机 · ja ヘッドホン · es Auriculares</span></div>
+      </div>
+      <div class="perforation"><div class="perf-line"></div></div>
+      <button class="tally-seal" type="button" onclick="document.getElementById('demoCard').classList.add('open')">
+        <div class="seal-ring">扣</div>
+        <div style="font-weight:700;font-size:0.95rem;">
+          <span data-lang="zh">02 / 对方已回答 · 轻触揭晓底牌</span>
+          <span data-lang="en">02 / Caller Answered · Tap to Unseal</span>
+        </div>
+        <div style="font-size:0.8rem;color:var(--muted);margin-top:0.2rem;">
+          <span data-lang="zh">默认磨砂遮蔽，彻底防慌乱顺嘴说漏</span>
+          <span data-lang="en">Frosted by default so elders never blurt the answer</span>
+        </div>
+      </button>
+      <div class="tally-revealed">
+        <div class="tally-step"><span data-lang="zh">对方必须答出标准底牌</span><span data-lang="en">EXPECTED COUNTERSIGN</span></div>
+        <div class="ans-word">🍳 <span data-lang="zh">灶台</span><span data-lang="en">Stove</span></div>
+        <div class="mini-actions">
+          <button class="mini-btn mini-danger" type="button" onclick="document.getElementById('demoCard').classList.remove('open')">
+            <span data-lang="zh">答错或找借口 → 挂断回拨</span>
+            <span data-lang="en">Wrong / Excuse → Hang Up</span>
+          </button>
+          <button class="mini-btn mini-safe" type="button" onclick="document.getElementById('demoCard').classList.remove('open')">
+            <span data-lang="zh">✓ 合符通过 · 重新封存</span>
+            <span data-lang="en">✓ Verified · Re-seal</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid-3">
+    <div class="card" style="margin:0;">
+      <h3><span data-lang="zh">零网络 · 硬件级本机钥匙串</span><span data-lang="en">Zero Network · Hardware Keychain</span></h3>
+      <p style="margin:0;color:var(--muted);font-size:0.92rem;">
+        <span data-lang="zh">源码级零业务网络 API、零云端数据库、零第三方统计 SDK。256 位主种子仅锁存于本机 <code>ThisDeviceOnly</code> 安全钥匙串。</span>
+        <span data-lang="en">Zero network entitlements, zero cloud accounts, zero analytics SDKs. 256-bit seeds stay strictly inside hardware-bound <code>ThisDeviceOnly</code> Keychain.</span>
+      </p>
+    </div>
+    <div class="card" style="margin:0;">
+      <h3><span data-lang="zh">6 语同物 · 凌晨 4 点离线换词</span><span data-lang="en">6 Languages · 04:00 Auto-Rollover</span></h3>
+      <p style="margin:0;color:var(--muted);font-size:0.92rem;">
+        <span data-lang="zh">海外留学子女看英文/日文，国内或港台父母看简体/粤语/繁体——指向同一具象物品与图标，无需联网，永不失步。</span>
+        <span data-lang="en">Expat child sees English or Japanese while parents see Chinese or Spanish—always the exact same household object at 04:00 anchor time.</span>
+      </p>
+    </div>
+    <div class="card" style="margin:0;">
+      <h3><span data-lang="zh">家庭 6 人共享 &amp; CFO 汇款双签</span><span data-lang="en">Family Sharing &amp; CFO Dual-Sign</span></h3>
+      <p style="margin:0;color:var(--muted);font-size:0.92rem;">
+        <span data-lang="zh">受保护长辈免费扫码/收文件加入；一次买断支持最多 6 位苹果家庭成员共享；商务版提供黑曜石主题与防篡改财务核验回执。</span>
+        <span data-lang="en">Invited elders join free; one Family purchase covers up to 6 Apple Family members; Business Pro adds Obsidian wire dual-sign receipts.</span>
+      </p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 style="font-size:1.2rem;"><span data-lang="zh">官方合规文档、技术白皮书与公益工具</span><span data-lang="en">Official Legal, Cryptographic Whitepaper &amp; Public Tools</span></h2>
+    <div class="doc-grid">
+      <a class="doc-link" href="checklist.html">
+        <strong><span data-lang="zh">60 秒家庭急电核实自测 &amp; 可打印冰箱卡 →</span><span data-lang="en">60-Second Readiness Check &amp; Printable Fridge Card →</span></strong>
+        <span><span data-lang="zh">含全球官方核实咨询专线（96110 / 18222 / 165 / 1799 / 159 / #9110）与一页大字打印模板</span><span data-lang="en">Global official verification helplines + 1-page large-print elder fridge reminder</span></span>
+      </a>
+      <a class="doc-link" href="whitepaper.html">
+        <strong><span data-lang="zh">Protocol v2 密码学规范与测试向量白皮书 →</span><span data-lang="en">Protocol v2 Cryptographic Specification &amp; Vectors →</span></strong>
+        <span><span data-lang="zh">HKDF-SHA256 双向域分离、PBKDF2-600k + AES-256-GCM 与 30 行 Python 独立验算脚本</span><span data-lang="en">HKDF-SHA256 domain separation, PBKDF2-600k AEAD &amp; 30-line Python verifier</span></span>
+      </a>
+      <a class="doc-link" href="privacy.html">
+        <strong><span data-lang="zh">隐私政策（未收集任何数据）→</span><span data-lang="en">Privacy Policy (Zero Data Collection) →</span></strong>
+        <span><span data-lang="zh">详解本机沙盒边界、无服务器架构与 COPPA / 全球隐私合规声明</span><span data-lang="en">Local sandbox boundaries, zero-server guarantees &amp; data controller disclosures</span></span>
+      </a>
+      <a class="doc-link" href="terms.html">
+        <strong><span data-lang="zh">使用条款与责任限制（EULA）→</span><span data-lang="en">Terms of Use &amp; Limitation of Liability (EULA) →</span></strong>
+        <span><span data-lang="zh">离线身份核验辅助工具定位、内购规则与安全免责边界</span><span data-lang="en">Offline identity verification aid scope, StoreKit terms &amp; safety disclaimers</span></span>
+      </a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 style="font-size:1.15rem;"><span data-lang="zh">致媒体记者、社区安全顾问、银行与财富管理顾问 &amp; 用户支持</span><span data-lang="en">For Journalists, Community Safety Advisors, Wealth Advisors &amp; Support</span></h2>
+    <p style="margin:0 0 0.55rem;font-size:0.94rem;color:var(--muted);">
+      <span data-lang="zh">双安扣所有密码学派生公式与标准测试向量已在《技术白皮书》完全公开，支持任何第三方安全团队使用 Python 标准库独立复算核验；零云端托管意味着企业财务与律所团队引入双签时零第三方数据合规负担。</span>
+      <span data-lang="en">All cryptographic derivations and locked test vectors are publicly auditable via standard Python in our Whitepaper. Zero cloud infrastructure means zero vendor PII exposure for family offices, escrow teams, and community safety workshops.</span>
+    </p>
+    <p style="margin:0;font-size:0.94rem;">
+      Developer: <strong>Allen Duan</strong> · Support Email: <a href="mailto:ActOne.Allen@gmail.com">ActOne.Allen@gmail.com</a>
+    </p>
+  </section>
+
+  <footer>
+    &copy; 2026–2027 Allen Duan · DuoVouch（双安扣 / 雙安扣）· Identity Verification Aid Only — Always Hang Up &amp; Dial Back a Saved Number.
+  </footer>
+</main>
+</body>
+</html>
